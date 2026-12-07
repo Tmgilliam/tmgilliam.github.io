@@ -3,9 +3,7 @@ export type PublicProofGate = 'Passed' | 'In Review' | 'Not Started';
 
 /** Primary catalog section (each project appears once; featured is an overlay). */
 export type ProjectSection =
-  | 'engineering-governance'
-  | 'enterprise-transformation'
-  | 'ai-governed';
+  'engineering-governance' | 'enterprise-transformation' | 'ai-governed';
 
 export type Project = {
   id: string;
