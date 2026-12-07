@@ -27,6 +27,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'distributor-reconciliation',
+    name: 'Distributor Shipment Reconciliation',
+    summary:
+      'An AWS worker compares distributor and ERP quantities and stores one result per business event.',
+    problem: 'A repeated batch could double-count a shipment discrepancy.',
+    role: 'ERP operations and cloud implementation',
+    technologies: ['Python', 'Amazon S3', 'Amazon SQS', 'AWS Lambda', 'Amazon DynamoDB'],
+    recruiterSignals: ['Verified live replay', 'Shipment-level exception review'],
+    evidence: [
+      {
+        label: 'Synthetic shipment case study',
+        url: '/docs/erp-transformation/distributor-reconciliation',
+      },
+    ],
+    status: 'Case Study',
+    publicProofGate: 'In Review',
+    section: 'enterprise-transformation',
+  },
+  {
     id: 'bbi-ai-readiness',
     name: 'BBI AI Readiness Diagnostic Kit',
     summary:
