@@ -3,7 +3,9 @@ export type PublicProofGate = 'Passed' | 'In Review' | 'Not Started';
 
 /** Primary catalog section (each project appears once; featured is an overlay). */
 export type ProjectSection =
-  'engineering-governance' | 'enterprise-transformation' | 'ai-governed';
+  | 'engineering-governance'
+  | 'enterprise-transformation'
+  | 'ai-governed';
 
 export type Project = {
   id: string;
@@ -29,12 +31,18 @@ export const projects: Project[] = [
   {
     id: 'distributor-reconciliation',
     name: 'Distributor Shipment Reconciliation',
-    summary: 'An AWS worker compares distributor and ERP quantities and stores one result per business event.',
+    summary:
+      'An AWS worker compares distributor and ERP quantities and stores one result per business event.',
     problem: 'A repeated batch could double-count a shipment discrepancy.',
     role: 'ERP operations and cloud implementation',
     technologies: ['Python', 'Amazon S3', 'Amazon SQS', 'AWS Lambda', 'Amazon DynamoDB'],
     recruiterSignals: ['Verified live replay', 'Shipment-level exception review'],
-    evidence: [{label: 'Synthetic shipment case study', url: '/docs/erp-transformation/distributor-reconciliation'}],
+    evidence: [
+      {
+        label: 'Synthetic shipment case study',
+        url: '/docs/erp-transformation/distributor-reconciliation',
+      },
+    ],
     status: 'Case Study',
     publicProofGate: 'In Review',
     section: 'enterprise-transformation',
