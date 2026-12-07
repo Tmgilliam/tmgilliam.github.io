@@ -1,0 +1,27 @@
+---
+title: Distributor Shipment Reconciliation
+slug: /erp-transformation/distributor-reconciliation
+description: An AWS replay test using synthetic distributor shipments and ERP quantities.
+sidebar_position: 6
+---
+
+# Which shipment needs investigation?
+
+A distributor reported eight units for a shipment that the ERP recorded as ten. An operations reviewer needs to see both counts before investigating. A second delivery of the same batch should leave one discrepancy to review.
+
+## Synthetic batch
+
+| Shipment | Distributor units | ERP units | Review decision |
+| --- | ---: | ---: | --- |
+| SHIP-001 | 10 | 10 | Match |
+| SHIP-002 | 8 | 10 | Investigate the two-unit difference |
+
+The counts establish the size of the discrepancy. An operator would need the packing slip or shipment confirmation to determine its cause.
+
+## Architecture decision
+
+Amazon S3 holds the inputs. Amazon SQS carries the file references and a business event identifier. AWS Lambda compares the shipment quantities and writes the completed batch summary to Amazon DynamoDB. A conditional write accepts a result only when its business event identifier is absent. The SQS message identifier remains useful for tracing each individual delivery in Amazon CloudWatch.
+
+## Verified result
+
+Two separate sends carried the same business event identifier. CloudWatch recorded the first delivery as processed and the second as a duplicate. Consistent DynamoDB reads after each delivery returned identical results: one match and one exception. The live test exercised sequential replay. Two illustrative export layouts were also tested locally. Vendor-specific ERP integration and simultaneous-worker testing are outside this result.
