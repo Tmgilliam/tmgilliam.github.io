@@ -278,7 +278,7 @@ export default function Home(): ReactElement {
               investigate and what happens when the same report arrives twice.
             </p>
             <div className={styles.ctaRow}>
-              <Link className="button button--primary button--lg" href="/shipments.html">
+              <Link className="button button--primary button--lg" to="/shipments">
                 Try the shipment demo
               </Link>
               <Link className="button button--secondary button--lg" to="/architecture">
