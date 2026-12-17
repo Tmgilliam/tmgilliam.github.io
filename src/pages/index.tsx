@@ -270,16 +270,16 @@ export default function Home(): ReactElement {
               ERP Transformation · Governed Agents · Human-in-the-Loop Systems
             </p>
             <p className={styles.heroLead}>
-              I turn enterprise complexity into governed, evidence-first AI, cloud, and
-              ERP systems that can be inspected, shipped, and trusted.
+              I build cloud and AI systems that help manufacturers spot order delays,
+              reconcile shipments and review quality holds.
             </p>
             <p className={styles.heroSecondary}>
-              Building BBIOS, a private human-governed operating system for evidence,
-              decision control, authorized execution, and verification.
+              Start with a two-unit discrepancy. See what a receiving team should
+              investigate and what happens when the same report arrives twice.
             </p>
             <div className={styles.ctaRow}>
-              <Link className="button button--primary button--lg" to="/projects">
-                View Technical Projects
+              <Link className="button button--primary button--lg" to="/shipments">
+                Try the shipment demo
               </Link>
               <Link className="button button--secondary button--lg" to="/architecture">
                 Explore Architecture
@@ -298,7 +298,7 @@ export default function Home(): ReactElement {
               </Link>
             </div>
             <p className={styles.heroSupport}>
-              Public releases · Inspectable architecture · Governed delivery
+              Synthetic data · No sign-in · No inventory changes
             </p>
           </div>
           <div className={styles.heroPortraitWrap}>

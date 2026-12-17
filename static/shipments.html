@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <base target="_top" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shipment review | Dr. Tatianna Gilliam</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f4f5f0;
+        color: #112e36;
+        margin: 0;
+        font: 17px/1.5 system-ui;
+      }
+      main {
+        max-width: 950px;
+        margin: auto;
+        padding: 4vw;
+      }
+      header,
+      nav,
+      .metrics,
+      form {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header {
+        justify-content: space-between;
+        border-bottom: 1px solid #b9c9c6;
+        padding-bottom: 16px;
+      }
+      small,
+      header {
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      h1 {
+        font: clamp(34px, 5vw, 58px) / 1.05 Georgia;
+        margin: 40px 0 10px;
+        letter-spacing: -0.035em;
+      }
+      a {
+        color: #006660;
+      }
+      section {
+        background: white;
+        border: 1px solid #ccd6d3;
+        border-radius: 16px;
+        padding: clamp(14px, 3vw, 30px);
+        margin: 26px 0;
+      }
+      .metrics {
+        background: #123641;
+        color: #fff;
+        border-radius: 12px;
+        padding: 22px;
+        margin: 22px 0;
+      }
+      .metrics div {
+        flex: 1;
+        min-width: 105px;
+      }
+      .metrics strong {
+        display: block;
+        font-size: 32px;
+        color: #94eed2;
+      }
+      button,
+      input {
+        border-radius: 7px;
+        border: 1px solid #61827d;
+        padding: 10px;
+        font: inherit;
+        max-width: 100%;
+      }
+      button {
+        background: #006660;
+        color: white;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #143a42;
+      }
+      button[type='reset'] {
+        background: white;
+        color: #123641;
+      }
+      input {
+        width: 90px;
+        margin-left: 6px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: clamp(13px, 2vw, 17px);
+      }
+      th,
+      td {
+        text-align: right;
+        border-bottom: 1px solid #dde5e0;
+        padding: 10px 2px;
+      }
+      th:first-child {
+        text-align: left;
+      }
+      #action {
+        font-weight: 650;
+      }
+      #state {
+        color: #86451f;
+      }
+      footer {
+        font-size: 14px;
+        margin: 24px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="/">Dr. Tatianna Gilliam</a
+        ><span>Manufacturing ERP / Synthetic demo</span>
+      </header>
+      <h1>Which shipment needs a call?</h1>
+      <p>
+        Two shipments left the warehouse. The distributor reports eight units on the
+        second shipment. Compare the counts, then replay the batch to see whether the
+        discrepancy doubles.
+      </p>
+      <section>
+        <small>Receiving desk · Batch 204 · Eaches</small>
+        <table>
+          <thead>
+            <tr>
+              <th>Shipment</th>
+              <th>ERP</th>
+              <th>Reported</th>
+              <th>Difference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>SHIP-001</th>
+              <td>10</td>
+              <td>10</td>
+              <td>0</td>
+            </tr>
+            <tr>
+              <th>SHIP-002</th>
+              <td>10</td>
+              <td id="reported">8</td>
+              <td id="delta">−2</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="metrics">
+          <div><small>Matched</small><strong id="matched">1</strong></div>
+          <div><small>Review</small><strong id="review">1</strong></div>
+          <div><small>Units at issue</small><strong id="gap">2</strong></div>
+          <div><small>Saved batches</small><strong id="count">0</strong></div>
+        </div>
+        <form>
+          <label
+            >SHIP-002 count<input
+              id="qty"
+              type="number"
+              required
+              min="0"
+              max="999"
+              step="1"
+              value="8" /></label
+          ><button type="submit">Process batch</button><button type="reset">Reset</button>
+        </form>
+        <div aria-live="polite">
+          <p id="action"></p>
+          <p id="state"></p>
+        </div>
+        <details>
+          <summary>Why keep the original count?</summary>
+          <p>
+            A second delivery of the same report should leave the review queue unchanged.
+            A different quantity under the same batch ID needs a reviewer. Check the
+            packing slip before accepting a correction. This local example keeps one
+            receipt in memory until reset or reload.
+          </p>
+        </details>
+      </section>
+      <nav>
+        <a href="/docs/erp-transformation/distributor-reconciliation"
+          >Read the AWS replay case</a
+        ><a href="/docs/ai-ml-systems/erp-delay-risk">Explore delay risk</a
+        ><a href="/speaking">Speaking and advisory</a>
+      </nav>
+      <footer>
+        Original simulation · v1.0 · No ERP writes, uploads or live cloud calls. Counts
+        illustrate a decision, not customer results.
+      </footer>
+      <script>
+        const el = (id) => document.getElementById(id),
+          form = document.querySelector('form');
+        let saved = null;
+        function show(note) {
+          const q = saved ?? el('qty').valueAsNumber,
+            d = q - 10;
+          el('reported').textContent = q;
+          el('delta').textContent = d > 0 ? '+' + d : d;
+          el('gap').textContent = Math.abs(d);
+          el('review').textContent = d === 0 ? 0 : 1;
+          el('matched').textContent = d === 0 ? 2 : 1;
+          el('count').textContent = saved === null ? 0 : 1;
+          el('action').textContent =
+            d === 0
+              ? 'Both shipments match. No investigation needed.'
+              : (d < 0 ? 'Short count' : 'Excess count') +
+                ' on SHIP-002. Check the packing slip and confirm receipt before adjusting inventory.';
+          el('state').textContent = note;
+        }
+        function preview() {
+          if (!el('qty').validity.valid) {
+            el('state').textContent =
+              'Enter a whole number from 0 to 999. The last valid counts remain visible.';
+            return;
+          }
+          show(
+            saved === null
+              ? 'Preview. Process the batch to save a receipt.'
+              : 'Showing the saved batch. Process again to check the new submission.',
+          );
+        }
+        el('qty').oninput = preview;
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const q = el('qty').valueAsNumber;
+          if (saved !== null)
+            return show(
+              q === saved
+                ? 'Duplicate ignored. One receipt remains.'
+                : 'Conflict. Submitted ' +
+                    q +
+                    ' against saved ' +
+                    saved +
+                    '. Original retained for review.',
+            );
+          saved = q;
+          show(
+            'Saved once. Process the same batch again or change the count to test a conflict.',
+          );
+        };
+        form.onreset = () => {
+          saved = null;
+          el('qty').value = 8;
+          preview();
+        };
+        preview();
+      </script>
+    </main>
+  </body>
+</html>

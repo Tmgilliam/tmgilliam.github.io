@@ -9,6 +9,8 @@ sidebar_position: 6
 
 A distributor reported eight units for a shipment that the ERP recorded as ten. An operations reviewer needs to see both counts before investigating. A second delivery of the same batch should leave one discrepancy to review.
 
+[Try the shipment review](/shipments) with a fictional receiving report. Change the quantity after saving to see why a correction needs a decision.
+
 ## Synthetic batch
 
 | Shipment | Distributor units | ERP units | Review decision                     |
@@ -25,3 +27,38 @@ Amazon S3 holds the inputs. Amazon SQS carries the file references and a busines
 ## Verified result
 
 Two separate sends carried the same business event identifier. CloudWatch recorded the first delivery as processed and the second as a duplicate. Consistent DynamoDB reads after each delivery returned identical results: one match and one exception. The live test exercised sequential replay. Two illustrative export layouts were also tested locally. Vendor-specific ERP integration and simultaneous-worker testing are outside this result.
+
+## Why the receipt matters more than the message
+
+If a receiving clerk sees two exceptions for the same shortage, two teams might investigate a single missing carton. A batch identifier gives the second delivery a business meaning. When a count changes, the reviewer needs the original and the correction side by side.
+
+```mermaid
+flowchart TD
+  A[Two shipment exports in S3] --> B[SQS batch reference]
+  B --> C[Lambda compares counts]
+  C --> D{Existing event ID?}
+  D -->|No| E[Store result in DynamoDB]
+  D -->|Yes| F[Skip duplicate]
+  E --> G[Reviewer checks packing slip]
+```
+
+| Review measure             | Synthetic result | Decision               |
+| -------------------------- | ---------------- | ---------------------- |
+| Shipments requiring review | 1 of 2           | Check SHIP-002         |
+| Absolute difference        | 2 units          | Confirm actual receipt |
+| Extra records after replay | 0                | Keep one investigation |
+
+## How to repeat the browser test
+
+From the portfolio repository root, install Python Playwright and its Chromium browser. Run `python tests/shipment_review.py`. The test covers a match, shortages, excess, invalid counts, duplicate delivery and a changed submission at two viewport widths. The browser keeps a temporary receipt in memory. The changed-submission test is local. The AWS evidence above covers the original sequential replay.
+
+## Porting the decision
+
+| Design role   | AWS case | Azure candidate   | Google Cloud candidate |
+| ------------- | -------- | ----------------- | ---------------------- |
+| Input storage | S3       | Blob Storage      | Cloud Storage          |
+| Delivery      | SQS      | Service Bus queue | Pub/Sub                |
+| Comparison    | Lambda   | Azure Functions   | Cloud Run              |
+| Receipt       | DynamoDB | Cosmos DB         | Firestore              |
+
+The last two columns are proposed designs. Before adopting either, independently test concurrent delivery, conditional creation, access boundaries and recovery. No savings or customer performance are inferred from two shipments.
