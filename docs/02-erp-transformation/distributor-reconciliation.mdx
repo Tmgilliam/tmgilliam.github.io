@@ -1,11 +1,15 @@
 ---
-title: Distributor Shipment Reconciliation
+title: How to Prevent Duplicate ERP Shipment Reports on AWS
 slug: /erp-transformation/distributor-reconciliation
-description: An AWS replay test using synthetic distributor shipments and ERP quantities.
+description: See how SQS, Lambda and a DynamoDB conditional write kept one ERP discrepancy after two deliveries of a synthetic distributor shipment report.
 sidebar_position: 6
 ---
 
-# Which shipment needs investigation?
+# How do you prevent duplicate distributor shipment reports on AWS?
+
+Give the batch a stable business event ID. When SQS delivers the same event twice, a conditional DynamoDB write lets the first result stand. The test below covers sequential replay of a synthetic batch.
+
+## Which shipment needs investigation?
 
 A distributor reported eight units for a shipment that the ERP recorded as ten. An operations reviewer needs to see both counts before investigating. A second delivery of the same batch should leave one discrepancy to review.
 
@@ -51,6 +55,10 @@ flowchart TD
 ## How to repeat the browser test
 
 From the portfolio repository root, install Python Playwright and its Chromium browser. Run `python tests/shipment_review.py`. The test covers a match, shortages, excess, invalid counts, duplicate delivery and a changed submission at two viewport widths. The browser keeps a temporary receipt in memory. The changed-submission test is local. The AWS evidence above covers the original sequential replay.
+
+## Inspect the implementation
+
+[Run the browser tests](https://github.com/Tmgilliam/tmgilliam.github.io/blob/main/tests/shipment_review.py) to check the local simulation. For a separate planning decision, [inspect the Python late-order scoring example](/docs/ai-ml-systems/erp-delay-risk).
 
 ## Porting the decision
 

@@ -68,21 +68,11 @@ const config: Config = {
     image: 'img/social-card.png',
     metadata: [
       {
-        name: 'description',
-        content:
-          'Executive technical portfolio for Dr. Tatianna Gilliam — enterprise AI, human-in-the-loop systems, AI readiness, ERP transformation, AI governance, enterprise architecture, and Azure architecture with public technical proof.',
-      },
-      {
         name: 'keywords',
         content:
           'enterprise AI, human-in-the-loop systems, AI readiness, ERP transformation, AI governance, enterprise architecture, data quality, operational intelligence, governed agents, Azure architecture',
       },
       {name: 'twitter:card', content: 'summary_large_image'},
-      {
-        property: 'og:description',
-        content:
-          'Enterprise AI, human-in-the-loop systems, ERP transformation, AI governance, and Azure architecture with public technical proof.',
-      },
       {property: 'og:image', content: 'https://tmgilliam.github.io/img/social-card.png'},
       {name: 'twitter:image', content: 'https://tmgilliam.github.io/img/social-card.png'},
     ],

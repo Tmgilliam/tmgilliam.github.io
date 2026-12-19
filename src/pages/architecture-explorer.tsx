@@ -12,14 +12,21 @@ export default function ArchitectureExplorerPage(): ReactElement {
 
   return (
     <Layout
-      title="Architecture Explorer"
-      description="Clickable systems map—responsibilities, technologies, tradeoffs, ADRs, and docs."
+      title="Cloud Architecture Examples for Manufacturing ERP"
+      description="Compare manufacturing ERP cloud architecture decisions, from duplicate shipment handling on AWS to Python scoring for late orders."
     >
       <main className="container margin-vert--lg">
-        <Heading as="h1">Architecture Explorer</Heading>
+        <Heading as="h1">Cloud architecture examples for manufacturing ERP</Heading>
         <p>
-          Systems thinking for recruiters and collaborators. Select a node to inspect
-          responsibilities, technologies, tradeoffs, and evidence links.
+          Start with a decision. How should a system{' '}
+          <Link to="/docs/erp-transformation/distributor-reconciliation">
+            handle duplicate shipment reports on AWS
+          </Link>{' '}
+          or{' '}
+          <Link to="/docs/ai-ml-systems/erp-delay-risk">
+            flag late orders for a planner
+          </Link>
+          ? Select a system below to inspect its tradeoffs and documentation.
         </p>
 
         <div className={styles.explorerLayout}>
