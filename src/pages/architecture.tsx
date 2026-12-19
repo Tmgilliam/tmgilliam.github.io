@@ -7,8 +7,8 @@ import {skillGroups} from '@site/src/data/skills';
 export default function ArchitecturePage(): ReactElement {
   return (
     <Layout
-      title="Architecture"
-      description="Architecture strengths, decisions, and public-safe enterprise patterns."
+      title="Manufacturing ERP and AI Architecture"
+      description="Review Dr. Tatianna Gilliam’s architecture decisions for manufacturing ERP, cloud integration and AI governance. Follow the evidence behind each design."
     >
       <main className="container margin-vert--lg">
         <Heading as="h1">Architecture</Heading>

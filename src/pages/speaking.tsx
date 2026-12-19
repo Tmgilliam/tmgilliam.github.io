@@ -237,9 +237,9 @@ function EngagementCallToAction(): ReactElement {
           <div className={styles.ctaRow}>
             <Link
               className="button button--primary button--lg"
-              href="https://www.bbiedge.com/#contact"
+              href="https://www.bbiedge.com/work/diagnostic"
             >
-              Visit BBI Edge
+              Explore BBI’s AI Pre-Flight
             </Link>
             <Link
               className="button button--secondary button--lg"
@@ -260,8 +260,8 @@ function EngagementCallToAction(): ReactElement {
 export default function SpeakingPage(): ReactElement {
   return (
     <Layout
-      title="Speaking, Workshops & Advisory"
-      description="Executive briefings, technical workshops, and public engagements on enterprise AI, ERP transformation, governed systems, data readiness, and human-in-the-loop architecture."
+      title="Manufacturing ERP and AI Talks"
+      description="Explore talks and workshops by Dr. Tatianna Gilliam on manufacturing ERP, AI readiness and human oversight. Review the topics and discuss a speaking engagement."
     >
       <main>
         <SpeakingHero />

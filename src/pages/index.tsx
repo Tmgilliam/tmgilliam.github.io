@@ -270,8 +270,9 @@ export default function Home(): ReactElement {
               AWS · Azure · Human oversight
             </p>
             <p className={styles.heroLead}>
-              I build cloud and AI systems that help manufacturers spot order delays,
-              reconcile shipments and review quality holds.
+              I help manufacturing teams decide which orders need attention, which
+              shipment counts to trust and when a person should step in. I build and test
+              those decisions in Python and the cloud.
             </p>
             <p className={styles.heroSecondary}>
               Start with a two-unit discrepancy. See what a receiving team should
@@ -604,9 +605,9 @@ export default function Home(): ReactElement {
               </Link>
               <Link
                 className="button button--secondary button--lg"
-                href="https://bbiedge.com"
+                href="https://www.bbiedge.com/method"
               >
-                Visit BBI Edge
+                See BBI’s GROUND Method
               </Link>
             </div>
           </div>
