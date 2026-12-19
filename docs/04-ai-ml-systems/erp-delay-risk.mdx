@@ -1,21 +1,28 @@
 ---
-title: ERP Delay Risk
-description: 'Public portfolio ML architecture for operational delay-risk prediction—capabilities, boundaries, and honest deployment status.'
+title: Predicting Late Manufacturing Orders With ERP Data and Python
+description: 'Inspect a synthetic manufacturing ERP example using Python, a random forest and FastAPI. Reproduce the tests and review the missed late orders.'
 sidebar_position: 2
 tags: [erp, machine-learning, delay-risk, portfolio-evidence]
 ---
 
-# ERP Delay Risk
+# Which manufacturing orders are at risk of shipping late?
 
-**Repository:** [github.com/Tmgilliam/erp-ai-delay-risk](https://github.com/Tmgilliam/erp-ai-delay-risk)
+A planner can use a risk flag to prioritize calls to purchasing. The [Python scoring service](https://github.com/Tmgilliam/erp-ai-delay-risk/blob/main/src/api.py) uses ERP inputs including order quantity, available stock, historical lead time and supplier reliability. A person decides whether to change the promise date.
 
-:::warning Honest status
+## Reproduce the synthetic test
 
-This page describes a **public portfolio repository** exploring ML architecture for operational delay-risk signals. It is **not** a claim of live production deployment, client engagement, or verified business outcomes unless explicitly documented in that repository's releases and evidence artifacts.
+At [revision 7a8b8a2](https://github.com/Tmgilliam/erp-ai-delay-risk/tree/7a8b8a2e3cdc842963c0247ed437f3a9d4d9163a), the local run generated 5,000 synthetic orders and held out 1,000 with a stratified random split. The random forest identified 51% of late orders (recall) and 56% of its late flags were correct (precision). It missed nearly half the late orders. A planner would need better evidence before relying on it.
 
-Verify implementation status in the repository README, tags, and CI—not from this summary alone.
+From a disposable checkout of that revision in a fresh Python 3.12 environment, run the following commands. The scripts write local sample data and a model file.
 
-:::
+```bash
+python -m pip install numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0 joblib==1.5.3 fastapi==0.141.1 pydantic==2.13.4 pytest==9.2.0 httpx==0.29.0
+python src/generate_data.py
+python src/train_model.py
+python -m pytest tests/test_api.py tests/test_inference.py -q
+```
+
+All 19 API and inference tests passed locally with warnings. These checks cover software behavior. Production deployment, customer adoption and business impact remain unverified. For a separate data quality example, [replay a duplicate shipment report](/shipments).
 
 ## Problem
 

@@ -4,7 +4,14 @@
     <base target="_top" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Shipment review | Dr. Tatianna Gilliam</title>
+    <title>
+      ERP Shipment Reconciliation and Duplicate Detection Demo | Dr. Tatianna Gilliam
+    </title>
+    <meta
+      name="description"
+      content="Compare ERP quantities with a distributor report. Replay the synthetic shipment batch and see why a correction needs review."
+    />
+    <link rel="canonical" href="https://tmgilliam.github.io/shipments/" />
     <style>
       * {
         box-sizing: border-box;
@@ -132,11 +139,11 @@
         <a href="/">Dr. Tatianna Gilliam</a
         ><span>Manufacturing ERP / Synthetic demo</span>
       </header>
-      <h1>Which shipment needs a call?</h1>
+      <h1>ERP shipment reconciliation: which delivery needs review?</h1>
       <p>
-        Two shipments left the warehouse. The distributor reports eight units on the
-        second shipment. Compare the counts, then replay the batch to see whether the
-        discrepancy doubles.
+        Process the batch twice to test duplicate detection. The distributor reports eight
+        units on the second shipment. Compare the counts, then replay the batch to see
+        whether the discrepancy doubles.
       </p>
       <section>
         <small>Receiving desk · Batch 204 · Eaches</small>
@@ -200,6 +207,9 @@
         <a href="/docs/erp-transformation/distributor-reconciliation"
           >Read the AWS replay case</a
         ><a href="/docs/ai-ml-systems/erp-delay-risk">Explore delay risk</a
+        ><a
+          href="https://github.com/Tmgilliam/tmgilliam.github.io/blob/main/tests/shipment_review.py"
+          >Inspect browser tests</a
         ><a href="/speaking">Speaking and advisory</a>
       </nav>
       <footer>

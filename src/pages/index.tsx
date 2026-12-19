@@ -254,8 +254,8 @@ function BbiosLoopDiagram(): ReactElement {
 export default function Home(): ReactElement {
   return (
     <Layout
-      title="Enterprise AI & Cloud Architect"
-      description="Executive technical portfolio for Dr. Tatianna Gilliam — enterprise AI, human-in-the-loop systems, ERP transformation, AI governance, and Azure architecture with public technical proof."
+      title="Enterprise AI & Cloud Architect for Manufacturing ERP"
+      description="Explore Dr. Tatianna Gilliam’s manufacturing ERP portfolio. Replay a duplicate shipment, inspect an AWS design and test Python late-order scoring."
     >
       <header className={styles.hero}>
         <div className={clsx('container', styles.heroInner)}>
@@ -265,9 +265,9 @@ export default function Home(): ReactElement {
               Dr. Tatianna Gilliam, DBA
             </Heading>
             <p className={styles.heroRole}>
-              Enterprise AI &amp; Cloud Architect
+              Enterprise AI &amp; Cloud Architect for Manufacturing ERP
               <br />
-              ERP Transformation · Governed Agents · Human-in-the-Loop Systems
+              AWS · Azure · Human oversight
             </p>
             <p className={styles.heroLead}>
               I build cloud and AI systems that help manufacturers spot order delays,
@@ -279,22 +279,25 @@ export default function Home(): ReactElement {
             </p>
             <div className={styles.ctaRow}>
               <Link className="button button--primary button--lg" to="/shipments">
-                Try the shipment demo
-              </Link>
-              <Link className="button button--secondary button--lg" to="/architecture">
-                Explore Architecture
+                Try ERP shipment reconciliation
               </Link>
               <Link
                 className="button button--secondary button--lg"
-                href="https://github.com/Brilliant-Brainstorm-Intelligence-LLC"
+                to="/architecture-explorer"
               >
-                Visit BBI Engineering
+                Explore cloud architecture
+              </Link>
+              <Link
+                className="button button--secondary button--lg"
+                to="/docs/ai-ml-systems/erp-delay-risk"
+              >
+                Inspect Python delay scoring
               </Link>
               <Link
                 className="button button--secondary button--lg"
                 href="https://www.linkedin.com/in/drtatianna-dba"
               >
-                Connect on LinkedIn
+                Discuss a role on LinkedIn
               </Link>
             </div>
             <p className={styles.heroSupport}>
@@ -317,7 +320,17 @@ export default function Home(): ReactElement {
         <section className={styles.authority} aria-label="Executive authority">
           <div className="container">
             <p className={styles.authorityLine}>
-              Enterprise systems. Governed intelligence. Operational proof.
+              <Link to="/docs/erp-transformation/distributor-reconciliation">
+                AWS replay evidence
+              </Link>
+              {' · '}
+              <Link href="https://github.com/Tmgilliam/tmgilliam.github.io/blob/main/tests/shipment_review.py">
+                Demo tests
+              </Link>
+              {' · '}
+              <Link href="https://www.bbiedge.com/work/diagnostic">
+                For manufacturers: AI readiness consulting at BBI
+              </Link>
             </p>
           </div>
         </section>
