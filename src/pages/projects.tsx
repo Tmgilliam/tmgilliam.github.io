@@ -31,8 +31,8 @@ export default function ProjectsPage(): ReactElement {
 
   return (
     <Layout
-      title="Projects"
-      description="Curated public technical catalog from Dr. Tatianna Gilliam and Brilliant Brainstorm Intelligence — verified work, honest maturity labels."
+      title="Manufacturing ERP, Cloud and AI Projects"
+      description="Explore Dr. Tatianna Gilliam’s manufacturing ERP projects. Try a shipment demo, inspect Python delay scoring and check which systems are still in development."
     >
       <main className="container margin-vert--lg">
         <Heading as="h1">Technical Projects</Heading>
